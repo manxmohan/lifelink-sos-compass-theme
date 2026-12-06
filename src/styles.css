@@ -352,6 +352,31 @@ html.motion-ready [data-motion-reveal="pending"] {
   }
 }
 
+/* Staggered card entrance: cards inside a [data-stagger] group slide in one after another.
+   Uses a backwards-filled animation so the hover lift still works once the card has landed. */
+@keyframes card-stagger-in {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-stagger] [data-motion-reveal] {
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      border-color 220ms ease;
+  }
+
+  html.motion-ready [data-stagger] [data-motion-reveal="pending"] {
+    transform: none;
+  }
+
+  html.motion-ready [data-stagger] [data-motion-reveal="visible"] {
+    animation: card-stagger-in 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+    animation-delay: var(--motion-stagger, 0ms);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

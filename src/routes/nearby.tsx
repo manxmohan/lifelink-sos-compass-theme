@@ -38,11 +38,12 @@ function NearbyPage() {
             </button>
           ))}
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        {/* Keyed by filter so the list re-plays its entrance when the filter changes. */}
+        <div key={filter} data-stagger className="mt-8 grid gap-5 md:grid-cols-2">
           {list.map((f: Facility) => {
             const Icon = icons[f.type];
             return (
-              <div key={f.name} className="animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card">
+              <div key={f.name} className="rounded-3xl border border-border bg-card p-6 shadow-card">
                 <div className="flex items-start gap-4">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground"><Icon className="h-6 w-6" /></span>
                   <div className="flex-1">

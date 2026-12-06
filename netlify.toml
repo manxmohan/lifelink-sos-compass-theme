@@ -1,0 +1,3 @@
+[build]
+  # The Vite/Nitro build writes the static client files straight into dist/.
+  publish = "dist"
