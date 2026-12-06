@@ -34,6 +34,8 @@
   --font-sans: "DM Sans", sans-serif;
   --color-emergency: var(--emergency);
   --color-emergency-foreground: var(--emergency-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-success: var(--success);
@@ -93,13 +95,11 @@
  * Every text/background pair below was checked against the WCAG contrast
  * minimum (4.5:1 for small text). The notes next to each colour say how it is used.
  *
- * ONE block is used for both :root and .dark. That is deliberate: it makes it
- * impossible for the two to drift apart, so the old dark theme can never come back
- * by accident if something adds the "dark" class to the page.
+ * Light theme tokens live on :root and are completely preserved.
+ * Dark theme tokens are strictly scoped under .dark.
  */
 
-:root,
-.dark {
+:root {
   color-scheme: light;
   --radius: 1rem;
 
@@ -180,6 +180,62 @@
 
   /* Which colour headings use on the surface they sit on (see "Heading colour" below). */
   --heading-ink: var(--heading);
+  --warning: oklch(0.75 0.17 65);
+  --warning-foreground: oklch(0.2 0.04 55);
+  --grid-line: transparent;
+}
+
+/* Dark Mode: Tactical night-ops emergency dispatch console (from source repository) */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.12 0.025 262);
+  --foreground: oklch(0.97 0.008 255);
+  --heading: oklch(0.97 0.008 255);
+  --card: oklch(0.17 0.032 262);
+  --card-foreground: oklch(0.97 0.008 255);
+  --popover: oklch(0.17 0.032 262);
+  --popover-foreground: oklch(0.97 0.008 255);
+  --primary: oklch(0.6 0.24 25);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.035 262);
+  --secondary-foreground: oklch(0.96 0.01 255);
+  --muted: oklch(0.22 0.032 262);
+  --muted-foreground: oklch(0.72 0.025 258);
+  --accent: oklch(0.27 0.08 22);
+  --accent-foreground: oklch(0.86 0.14 25);
+  --destructive: oklch(0.6 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --emergency: oklch(0.6 0.24 25);
+  --emergency-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.78 0.16 70);
+  --warning-foreground: oklch(0.16 0.03 60);
+  --navy: oklch(0.1 0.028 262);
+  --navy-foreground: oklch(0.97 0.008 255);
+  --success: oklch(0.66 0.17 155);
+  --border: oklch(0.27 0.038 262);
+  --input: oklch(0.28 0.04 262);
+  --ring: oklch(0.6 0.24 25);
+  --shadow-card: 0 14px 34px -12px oklch(0 0 0 / 0.65);
+  --shadow-sos: 0 0 0 0 oklch(0.6 0.24 25 / 0.65);
+  --gradient-hero: radial-gradient(circle at 82% 20%, oklch(0.28 0.11 22) 0%, oklch(0.16 0.04 262) 48%, oklch(0.12 0.025 262) 100%);
+  --grid-line: oklch(0.97 0.01 255 / 0.045);
+  --chart-1: oklch(0.6 0.24 25);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.17 0.032 262);
+  --sidebar-foreground: oklch(0.97 0.008 255);
+  --sidebar-primary: oklch(0.6 0.24 25);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.27 0.08 22);
+  --sidebar-accent-foreground: oklch(0.86 0.14 25);
+  --sidebar-border: oklch(0.27 0.038 262);
+  --sidebar-ring: oklch(0.6 0.24 25);
+  --heading-ink: var(--heading);
+  --google-background: oklch(0.19 0.008 262);
+  --google-border: oklch(0.35 0.02 262);
+  --google-foreground: oklch(0.94 0.005 255);
 }
 
 @layer base {
@@ -221,6 +277,10 @@
     opacity: 1;
   }
 
+  .dark ::placeholder {
+    color: var(--muted-foreground);
+  }
+
   /*
    * Heading colour
    *
@@ -260,12 +320,23 @@
 }
 
 @utility bg-hero { background: var(--gradient-hero); }
+@utility bg-emergency-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
 @utility shadow-card { box-shadow: var(--shadow-card); }
 
 @keyframes sos-pulse {
   0% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0.38); }
   70% { box-shadow: 0 0 0 18px oklch(0.70 0.11 14 / 0); }
   100% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0); }
+}
+@keyframes sos-pulse-dark {
+  0% { box-shadow: 0 0 0 0 oklch(0.6 0.24 25 / 0.6); }
+  70% { box-shadow: 0 0 0 30px oklch(0.6 0.24 25 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.6 0.24 25 / 0); }
 }
 @keyframes sos-ripple {
   0% { opacity: 0.55; transform: scale(0.95); }
@@ -397,6 +468,14 @@
       0 2px 6px oklch(0.30 0.05 160 / 0.08),
       0 18px 34px -18px oklch(0.30 0.05 160 / 0.36);
   }
+  .dark main [class*="bg-card"][class*="rounded-"]:hover,
+  .dark main [class*="bg-navy"][class*="rounded-"]:hover {
+    box-shadow: 0 14px 34px -12px oklch(0 0 0 / 0.65);
+  }
+}
+
+.dark .animate-sos {
+  animation: sos-pulse-dark 1.9s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

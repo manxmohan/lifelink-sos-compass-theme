@@ -49,8 +49,8 @@ export function SosButton({ size = "lg" }: { size?: "md" | "lg" }) {
   const ringProgress = ((3 - count) / 3) * ringCircumference;
 
   const modal = stage !== "idle" ? (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md animate-pop-in rounded-3xl bg-card p-8 text-center text-card-foreground shadow-card">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/70 p-4 backdrop-blur-sm dark:bg-background/80 dark:backdrop-blur-md">
+      <div className="w-full max-w-md animate-pop-in rounded-3xl bg-card p-8 text-center text-card-foreground shadow-card dark:ring-1 dark:ring-emergency/40">
         {stage === "countdown" && (
           <>
             <p className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider text-emergency">
@@ -191,7 +191,7 @@ export function SosButton({ size = "lg" }: { size?: "md" | "lg" }) {
         )}
         <button
           onClick={start}
-          className={`relative z-10 ${dim} ${stage === "idle" ? "animate-sos" : ""} rounded-full bg-emergency font-display font-bold text-emergency-foreground ring-8 ring-emergency/20 transition hover:scale-105 active:scale-95`}
+          className={`relative z-10 ${dim} ${stage === "idle" ? "animate-sos" : ""} rounded-full bg-emergency font-display font-bold text-emergency-foreground ring-8 ring-emergency/20 transition hover:scale-105 active:scale-95 dark:shadow-[0_0_40px_oklch(0.6_0.24_25_/_0.45)]`}
         >
           SOS
           <span className="block text-xs font-medium tracking-wide opacity-80">Tap for demo</span>

@@ -24,8 +24,8 @@ export function AccountControl() {
     finally { setBusy(false); }
   }
   if (loading) return <span className="grid h-9 w-9 place-items-center" aria-label="Loading account"><Loader2 className="h-4 w-4 animate-spin" /></span>;
-  return <div>
-    {user ? <Button variant="ghost" disabled={busy} onClick={signOut} title={user.email}><LogOut /> {busy ? "Signing out…" : "Sign out"}</Button> : <Button asChild variant="ghost"><Link to="/auth"><LogIn /> Login</Link></Button>}
-    {error && <p role="alert" className="text-xs text-accent">{error}</p>}
+  return <div className="shrink-0">
+    {user ? <Button variant="ghost" className="whitespace-nowrap" disabled={busy} onClick={signOut} title={user.email}><LogOut /> {busy ? "Signing out…" : "Sign out"}</Button> : <Button asChild variant="ghost" className="whitespace-nowrap"><Link to="/auth"><LogIn /> Login</Link></Button>}
+    {error && <p role="alert" className="text-xs text-accent dark:text-destructive">{error}</p>}
   </div>;
 }

@@ -29,7 +29,9 @@ function SosPage() {
     <>
       <PageHeader icon={<ShieldAlert className="h-3.5 w-3.5" />} eyebrow="Emergency SOS" title="One tap. Help on the way." text="Press the button below to see how an emergency alert would work. This is a safe demo." />
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2">
-        <div className="flex justify-center rounded-3xl bg-card py-16 shadow-card"><SosButton /></div>
+        <div className="flex justify-center rounded-3xl bg-card py-16 shadow-card dark:ring-1 dark:ring-emergency/35">
+          <SosButton />
+        </div>
         <ol className="space-y-4">
           {steps.map(([t, d], i) => (
             <li key={t} style={{ animationDelay: `${i * 90}ms` }} className="animate-fade-up flex gap-4 rounded-2xl border border-border bg-card p-5">

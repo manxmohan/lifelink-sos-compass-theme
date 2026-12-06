@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 // Reusable title block used at the top of every inner page.
 export function PageHeader({ eyebrow, title, text, icon }: { eyebrow: string; title: string; text: string; icon: ReactNode }) {
   return (
-    <section className="bg-hero text-foreground">
+    <section className="bg-hero text-foreground dark:bg-emergency-grid dark:shadow-[inset_0_-1px_0_var(--border)]">
       <div className="page-header-content mx-auto max-w-6xl px-4 py-14">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground shadow-card">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground shadow-card dark:border-emergency/35 dark:bg-accent dark:text-accent-foreground dark:shadow-none">
           {icon} {eyebrow}
         </div>
         <h1 className="text-3xl font-bold md:text-5xl">{title}</h1>

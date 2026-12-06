@@ -73,16 +73,16 @@ function Dashboard() {
     <>
       <PageHeader icon={<QrCode className="h-3.5 w-3.5" />} eyebrow="User Dashboard" title="My Medical QR" text="Rescuers scan this code to see your blood group, allergies and emergency contacts instantly." />
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-5">
-        <div className="flex flex-col items-center rounded-3xl bg-navy p-8 text-center text-navy-foreground shadow-card lg:col-span-2">
-          <p className="text-xs font-medium uppercase tracking-widest text-accent">Life Link · Medical QR</p>
+        <div className="flex flex-col items-center rounded-3xl bg-navy p-8 text-center text-navy-foreground shadow-card lg:col-span-2 dark:bg-card dark:text-card-foreground dark:ring-1 dark:ring-emergency/35">
+          <p className="text-xs font-medium uppercase tracking-widest text-accent dark:text-emergency">Life Link · Medical QR</p>
           <h2 className="mt-2 text-2xl font-bold">{p.name}</h2>
-          <p className="mb-6 text-sm text-navy-foreground/70">Patient ID {p.id} · Blood {p.bloodGroup}</p>
+          <p className="mb-6 text-sm text-navy-foreground/70 dark:text-muted-foreground">Patient ID {p.id} · Blood <span className="dark:text-emergency">{p.bloodGroup}</span></p>
           <MedicalQr id={p.id} name={p.name} />
           <div className="mt-6 grid w-full grid-cols-2 gap-3">
             <button onClick={download} disabled={!qr} className="flex items-center justify-center gap-2 rounded-full bg-emergency py-2.5 text-sm font-medium text-emergency-foreground hover:opacity-90">
               <Download className="h-4 w-4" /> Download
             </button>
-            <button onClick={print} disabled={!qr} className="flex items-center justify-center gap-2 rounded-full border border-navy-foreground/25 py-2.5 text-sm font-medium hover:bg-navy-foreground/10">
+            <button onClick={print} disabled={!qr} className="flex items-center justify-center gap-2 rounded-full border border-navy-foreground/25 py-2.5 text-sm font-medium hover:bg-navy-foreground/10 dark:border-border dark:bg-secondary dark:text-secondary-foreground dark:hover:bg-muted">
               <Printer className="h-4 w-4" /> Print
             </button>
           </div>

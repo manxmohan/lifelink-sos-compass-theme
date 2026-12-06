@@ -37,14 +37,14 @@ function PatientPage() {
 
   const nav = (
     <div className="flex flex-wrap gap-3">
-      <Link to="/rescuer" className="flex items-center gap-2 rounded-full border-2 border-foreground/70 px-5 py-2.5 text-sm font-medium text-foreground hover:bg-foreground/10"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
+      <Link to="/rescuer" className="flex items-center gap-2 rounded-full border-2 border-foreground/70 px-5 py-2.5 text-sm font-medium text-foreground hover:bg-foreground/10 dark:border-border dark:bg-card dark:hover:border-emergency/50 dark:hover:bg-muted"><ArrowLeft className="h-4 w-4" /> Back to dashboard</Link>
       <Link to="/scan" className="flex items-center gap-2 rounded-full bg-emergency px-5 py-2.5 text-sm font-medium text-emergency-foreground hover:opacity-90"><RotateCcw className="h-4 w-4" /> Rescan</Link>
     </div>
   );
 
-  if (p === undefined) return <section className="min-h-screen bg-hero" />;
+  if (p === undefined) return <section className="min-h-screen bg-hero dark:bg-emergency-grid" />;
   if (p === null) return (
-    <section className="min-h-screen bg-hero px-4 py-16 text-center text-foreground">
+    <section className="min-h-screen bg-hero px-4 py-16 text-center text-foreground dark:bg-emergency-grid">
       <h1 className="text-2xl font-bold">No patient scanned yet</h1>
       <p className="mt-2 text-muted-foreground">Scan a Life Link Medical QR to see patient information.</p>
       <div className="mt-6 flex justify-center">{nav}</div>
@@ -52,10 +52,10 @@ function PatientPage() {
   );
 
   return (
-    <section className="min-h-screen bg-hero px-4 py-8">
+    <section className="min-h-screen bg-hero px-4 py-8 dark:bg-emergency-grid">
       <div className="mx-auto max-w-3xl animate-fade-up">
         <div className="text-foreground">{nav}</div>
-        <div className="mt-6 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-card">
+        <div className="mt-6 overflow-hidden rounded-3xl bg-card text-card-foreground shadow-card dark:ring-1 dark:ring-emergency/35">
           <div className="flex items-center justify-between gap-4 bg-emergency px-6 py-4 text-emergency-foreground">
             <p className="font-display text-sm font-bold tracking-widest">EMERGENCY MEDICAL CARD</p>
             <p className="text-xs opacity-80">ID {p.id}</p>
@@ -67,8 +67,8 @@ function PatientPage() {
               <h1 className="mt-1 flex items-center gap-2 text-3xl font-bold"><User className="h-7 w-7 text-primary" /> {p.name}</h1>
               <p className="mt-1 text-lg text-muted-foreground">{p.age} years{p.gender ? ` · ${p.gender}` : ""}</p>
             </div>
-            <div className="rounded-2xl bg-navy px-8 py-4 text-center text-navy-foreground">
-              <Droplet className="mx-auto h-5 w-5 animate-heartbeat text-accent" />
+            <div className="rounded-2xl bg-navy px-8 py-4 text-center text-navy-foreground dark:ring-2 dark:ring-emergency/35">
+              <Droplet className="mx-auto h-5 w-5 animate-heartbeat text-accent dark:text-emergency" />
               <p className="text-xs uppercase tracking-wider opacity-70">Blood group</p>
               <p className="font-display text-5xl font-bold">{p.bloodGroup}</p>
             </div>

@@ -232,7 +232,7 @@ function PacerRingCard() {
   const breathDashOffset = ringCircumference * (1 - breathProgress);
 
   return (
-    <div className="rounded-3xl bg-navy p-7 text-navy-foreground shadow-card md:p-9">
+    <div className="rounded-3xl bg-navy p-7 text-navy-foreground shadow-card md:p-9 dark:ring-1 dark:ring-border">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-full bg-navy-foreground/10 p-1">
           <button

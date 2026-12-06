@@ -59,7 +59,7 @@ function MetricValue({ target, suffix, prefix = "" }: { target: number; suffix: 
   }, [target]);
 
   return (
-    <p ref={ref} className="font-display text-4xl font-bold text-accent">
+    <p ref={ref} className="font-display text-4xl font-bold text-accent dark:text-emergency">
       {prefix}{value}{suffix}
     </p>
   );
@@ -68,10 +68,10 @@ function MetricValue({ target, suffix, prefix = "" }: { target: number; suffix: 
 function Home() {
   return (
     <>
-      <section className="bg-hero text-foreground">
+      <section className="bg-hero text-foreground dark:bg-emergency-grid dark:shadow-[inset_0_-1px_0_var(--border)]">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2 md:py-28">
           <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-card">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-card dark:border-emergency/35 dark:bg-accent dark:text-accent-foreground dark:shadow-none">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emergency animate-gps-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emergency" />
@@ -87,7 +87,7 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/sos" className="rounded-full bg-emergency px-6 py-3 font-medium text-emergency-foreground transition hover:scale-[1.03] hover:opacity-95 active:scale-95">Try SOS demo</Link>
-              <Link to="/nearby" className="rounded-full border-2 border-foreground/70 px-6 py-3 font-medium text-foreground transition hover:bg-foreground/10 active:scale-95">Find nearby help</Link>
+              <Link to="/nearby" className="rounded-full border-2 border-foreground/70 px-6 py-3 font-medium text-foreground transition hover:bg-foreground/10 active:scale-95 dark:border-border dark:bg-card/85 dark:hover:border-emergency/50 dark:hover:bg-accent">Find nearby help</Link>
             </div>
           </div>
           <div
@@ -110,7 +110,7 @@ function Home() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <Link key={f.to} to={f.to} style={{ animationDelay: `${i * 80}ms` }}
-              className="group animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card transition hover:-translate-y-1 hover:border-emergency/40 active:scale-[0.99]">
+              className="group animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card transition hover:-translate-y-1 hover:border-emergency/40 active:scale-[0.99] dark:hover:border-emergency/50">
               <div className="flex items-center justify-between">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground transition duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-emergency group-hover:text-emergency-foreground">
                   <f.icon className="h-6 w-6" />
@@ -125,10 +125,10 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4">
-        <div className="animate-fade-up grid gap-6 rounded-3xl bg-navy p-8 text-navy-foreground md:grid-cols-3 md:p-12">
-          <div><MetricValue target={8} suffix=" min" /><p className="mt-1 text-navy-foreground/70">average delay we aim to cut</p></div>
-          <div><MetricValue target={1} suffix=" tap" /><p className="mt-1 text-navy-foreground/70">to share location & medical info</p></div>
-          <div><MetricValue target={24} suffix="/7" /><p className="mt-1 text-navy-foreground/70">access to nearby facilities</p></div>
+        <div className="animate-fade-up grid gap-6 rounded-3xl bg-navy p-8 text-navy-foreground md:grid-cols-3 md:p-12 dark:bg-card dark:text-foreground dark:ring-1 dark:ring-emergency/35 dark:shadow-card">
+          <div><MetricValue target={8} suffix=" min" /><p className="mt-1 text-navy-foreground/70 dark:text-muted-foreground">average delay we aim to cut</p></div>
+          <div><MetricValue target={1} suffix=" tap" /><p className="mt-1 text-navy-foreground/70 dark:text-muted-foreground">to share location & medical info</p></div>
+          <div><MetricValue target={24} suffix="/7" /><p className="mt-1 text-navy-foreground/70 dark:text-muted-foreground">access to nearby facilities</p></div>
         </div>
       </section>
     </>
