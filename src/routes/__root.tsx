@@ -133,10 +133,19 @@ function RootComponent() {
     const revealObserver = typeof IntersectionObserver === "undefined"
       ? null
       : new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            (entry.target as HTMLElement).dataset["motionReveal"] = "visible";
-            observer.unobserve(entry.target);
+          // Cards that enter the viewport together are revealed in page order.
+          // Inside a [data-stagger] group each one waits a little longer than the last.
+          const entering = entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target as HTMLElement)
+            .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+          let step = 0;
+          entering.forEach((element) => {
+            if (element.closest("[data-stagger]")) {
+              element.style.setProperty("--motion-stagger", `${Math.min(step++, 8) * 90}ms`);
+            }
+            element.dataset["motionReveal"] = "visible";
+            observer.unobserve(element);
           });
         }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 

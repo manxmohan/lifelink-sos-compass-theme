@@ -72,7 +72,7 @@ function Dashboard() {
   return (
     <>
       <PageHeader icon={<QrCode className="h-3.5 w-3.5" />} eyebrow="User Dashboard" title="My Medical QR" text="Rescuers scan this code to see your blood group, allergies and emergency contacts instantly." />
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-5">
+      <section data-stagger className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-5">
         <div className="flex flex-col items-center rounded-3xl bg-navy p-8 text-center text-navy-foreground shadow-card lg:col-span-2">
           <p className="text-xs font-medium uppercase tracking-widest text-accent">Life Link · Medical QR</p>
           <h2 className="mt-2 text-2xl font-bold">{p.name}</h2>

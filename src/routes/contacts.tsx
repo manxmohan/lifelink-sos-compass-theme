@@ -73,7 +73,7 @@ function ContactsPage() {
         {notified && <p className="mt-4 animate-fade-up rounded-2xl bg-accent p-4 text-sm text-accent-foreground">Demo: all {contacts.length} contacts would receive your alert and location. No messages were sent.</p>}
         {editing === "new" && <div className="mt-6"><ContactForm initial={blank} onSave={saveContact} onCancel={() => setEditing(null)} /></div>}
         {contacts.length === 0 && editing !== "new" && <p className="mt-8 text-muted-foreground">No contacts yet. Add someone you trust.</p>}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div data-stagger className="mt-8 grid gap-5 sm:grid-cols-2">
           {contacts.map((c, i) =>
             editing === i ? (
               <ContactForm key={i} initial={c} onSave={saveContact} onCancel={() => setEditing(null)} />
