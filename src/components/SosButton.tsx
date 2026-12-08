@@ -184,18 +184,27 @@ export function SosButton({ size = "lg" }: { size?: "md" | "lg" }) {
     <>
       <div className="relative inline-flex items-center justify-center">
         {stage === "idle" && (
-          <>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-emergency/45 animate-sos-ripple" />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-emergency/35 animate-sos-ripple" style={{ animationDelay: "1.3s" }} />
-          </>
+          <div aria-hidden="true" className="sos-ripple-stage pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="sos-ambient-pool" />
+            <span className="sos-wave sos-wave-1" />
+            <span className="sos-wave sos-wave-2" />
+            <span className="sos-wave sos-wave-3" />
+            <span className="sos-wave sos-wave-4" />
+            <span className="sos-wave sos-wave-5" />
+            <span className="sos-wave sos-wave-6" />
+          </div>
         )}
-        <button
-          onClick={start}
-          className={`relative z-10 ${dim} ${stage === "idle" ? "animate-sos" : ""} rounded-full bg-emergency font-display font-bold text-emergency-foreground ring-8 ring-emergency/20 transition hover:scale-105 active:scale-95`}
-        >
-          SOS
-          <span className="block text-xs font-medium tracking-wide opacity-80">Tap for demo</span>
-        </button>
+        <div className={`relative z-10 ${stage === "idle" ? "animate-sos-float" : ""}`}>
+          <button
+            onClick={start}
+            className={`sos-button-3d relative overflow-hidden ${dim} rounded-full font-display font-bold text-emergency-foreground transition duration-200 hover:-translate-y-0.5 hover:scale-[1.04] active:translate-y-1 active:scale-[0.96]`}
+          >
+            <span className="relative z-10 block drop-shadow-[0_2px_3px_oklch(0.20_0.08_14/0.45)]">
+              SOS
+              <span className="mt-0.5 block text-xs font-medium tracking-wide opacity-95">Tap for demo</span>
+            </span>
+          </button>
+        </div>
       </div>
 
       {modal && (typeof document !== "undefined" ? createPortal(modal, document.body) : modal)}

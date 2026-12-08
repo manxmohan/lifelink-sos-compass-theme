@@ -68,9 +68,9 @@ function MetricValue({ target, suffix, prefix = "" }: { target: number; suffix: 
 function Home() {
   return (
     <>
-      <section className="bg-hero text-foreground">
+      <section className="overflow-hidden bg-hero text-foreground">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2 md:py-28">
-          <div className="animate-fade-up">
+          <div className="relative z-10 animate-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-card">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emergency animate-gps-ping" />
@@ -94,10 +94,8 @@ function Home() {
             className="flex flex-col items-center gap-4 animate-fade-up"
             style={{ animationDelay: "200ms" }}
           >
-            <div className="animate-float-slow">
-              <SosButton />
-            </div>
-            <p className="text-sm text-muted-foreground">
+            <SosButton />
+            <p className="relative z-10 text-sm text-muted-foreground">
               Demo only · no real alert is sent
             </p>
           </div>
